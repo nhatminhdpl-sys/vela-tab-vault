@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy Policy — Vela Tab Vault</title>
+    <style>
+      :root {
+        --bg: #f8fafc;
+        --surface: #ffffff;
+        --text: #0f172a;
+        --muted: #475569;
+        --border: #e2e8f0;
+        --accent: #2563eb;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.65;
+      }
+      .wrap {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 36px 20px 64px;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 28px;
+      }
+      h1 { margin-top: 0; font-size: 1.8rem; }
+      h2 { margin-top: 24px; font-size: 1.15rem; }
+      p, li { color: var(--muted); }
+      a { color: var(--accent); text-decoration: none; }
+      .back { display: inline-block; margin-bottom: 16px; font-size: 0.95rem; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <a class="back" href="./index.html">&larr; Back to Vela Tab Vault</a>
+      <main class="card">
+        <h1>Privacy Policy — Vela Tab Vault</h1>
+        <p><strong>Effective date:</strong> December 19, 2026 &middot; <strong>Publisher:</strong> Vela Micro-Studio</p>
+
+        <h2>1. 100% Local Processing &amp; Zero Telemetry</h2>
+        <p>
+          Vela Tab Vault is designed as a local-first Chrome extension. All workspaces, tab lists,
+          titles, URLs, snapshots, and preferences are processed and stored exclusively on your device
+          using <code>chrome.storage.local</code>.
+        </p>
+        <p>
+          We do <strong>not</strong> collect, transmit, sell, or share your browsing history, open tabs,
+          personal information, or usage analytics. The extension contains zero telemetry scripts and
+          zero third-party tracking SDKs.
+        </p>
+
+        <h2>2. Chrome Permissions Explained</h2>
+        <ul>
+          <li><strong><code>tabs</code></strong>: Used strictly on your device to read, save, search, suspend, and restore your browser tabs within your local workspaces. Tab data is never sent to any external server.</li>
+          <li><strong><code>storage</code></strong>: Used to persist your workspaces, crash-recovery snapshots, settings, and Pro license validation cache locally in <code>chrome.storage.local</code>.</li>
+        </ul>
+
+        <h2>3. Optional Pro License Verification</h2>
+        <p>
+          If you choose to upgrade to Vela Tab Vault Pro and enter a License Key, the extension sends
+          <strong>only your License Key and product identifier</strong> over HTTPS to our Merchant of
+          Record (<strong>Polar.sh</strong> at <code>api.polar.sh</code>) to verify subscription validity.
+          No tab data or browsing activity is ever included in this request. Payment processing and tax
+          invoicing are handled directly by Polar.sh under their privacy policy.
+        </p>
+
+        <h2>4. Data Retention &amp; Deletion</h2>
+        <p>
+          Because all workspace data is stored locally in your browser, you remain in complete control.
+          You may export your data as JSON at any time, delete individual workspaces inside the extension,
+          or remove all local data by uninstalling the extension.
+        </p>
+
+        <h2>5. Contact &amp; Support</h2>
+        <p>
+          For privacy questions, support, or refund requests, contact Vela Micro-Studio at
+          <a href="mailto:nhatminh.dpl@gmail.com">nhatminh.dpl@gmail.com</a>.
+        </p>
+      </main>
+    </div>
+  </body>
+</html>

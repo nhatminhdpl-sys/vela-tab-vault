@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vela Tab Vault — Local-First Chrome Workspace &amp; Tab Snapshot Manager</title>
+    <meta
+      name="description"
+      content="Organize Chrome tabs into local-first workspaces, recover from crashes automatically, and save RAM without cloud accounts or tracking."
+    />
+    <style>
+      :root {
+        --bg: #f8fafc;
+        --surface: #ffffff;
+        --text: #0f172a;
+        --muted: #475569;
+        --border: #e2e8f0;
+        --accent: #2563eb;
+        --accent-hover: #1d4ed8;
+        --badge-bg: #eff6ff;
+        --badge-text: #1d4ed8;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+      }
+      .wrap {
+        max-width: 920px;
+        margin: 0 auto;
+        padding: 32px 20px 64px;
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid var(--border);
+      }
+      .brand {
+        font-weight: 700;
+        font-size: 1.15rem;
+        color: var(--text);
+        text-decoration: none;
+      }
+      nav a {
+        color: var(--muted);
+        text-decoration: none;
+        margin-left: 18px;
+        font-size: 0.95rem;
+      }
+      nav a:hover { color: var(--text); }
+      .hero {
+        padding: 48px 0 36px;
+        text-align: center;
+      }
+      .pill {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 999px;
+        background: var(--badge-bg);
+        color: var(--badge-text);
+        font-size: 0.85rem;
+        font-weight: 600;
+        margin-bottom: 16px;
+      }
+      h1 {
+        font-size: clamp(1.9rem, 4vw, 2.75rem);
+        line-height: 1.2;
+        margin: 0 0 16px;
+      }
+      .hero p {
+        max-width: 660px;
+        margin: 0 auto 28px;
+        color: var(--muted);
+        font-size: 1.08rem;
+      }
+      .cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+      }
+      .btn {
+        display: inline-block;
+        padding: 12px 22px;
+        border-radius: 10px;
+        font-weight: 600;
+        text-decoration: none;
+        font-size: 0.98rem;
+        border: 1px solid transparent;
+      }
+      .btn-primary {
+        background: var(--accent);
+        color: #fff;
+      }
+      .btn-primary:hover { background: var(--accent-hover); }
+      .btn-secondary {
+        background: var(--surface);
+        color: var(--text);
+        border-color: var(--border);
+      }
+      .btn-secondary:hover { border-color: #94a3b8; }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 18px;
+        margin: 36px 0;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 22px;
+      }
+      .card h3 {
+        margin: 0 0 8px;
+        font-size: 1.08rem;
+      }
+      .card p, .card li {
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+      .pricing {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 18px;
+        margin: 28px 0 40px;
+      }
+      .price-tag {
+        font-size: 1.9rem;
+        font-weight: 700;
+        margin: 8px 0 12px;
+      }
+      .price-tag span {
+        font-size: 0.92rem;
+        font-weight: 400;
+        color: var(--muted);
+      }
+      .card ul {
+        padding-left: 18px;
+        margin: 0 0 18px;
+      }
+      .faq {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 24px;
+        margin-top: 24px;
+      }
+      .faq h2 { margin-top: 0; }
+      .faq h4 { margin: 16px 0 4px; }
+      .faq p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+      footer {
+        margin-top: 48px;
+        padding-top: 20px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+      footer a { color: var(--accent); text-decoration: none; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a class="brand" href="./index.html">Vela Tab Vault</a>
+        <nav>
+          <a href="#features">Features</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">FAQ</a>
+          <a href="./privacy.html">Privacy Policy</a>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <div class="pill">100% Local-First &middot; Zero Accounts &middot; Zero Telemetry</div>
+        <h1>Save Workspaces &amp; Recover Tabs Without Cloud Lock-In</h1>
+        <p>
+          Vela Tab Vault is a lightweight Chrome extension built by Vela Micro-Studio.
+          Switch between project workspaces in one click, protect your open tabs with
+          automatic crash-recovery snapshots, and export clean JSON backups anytime.
+        </p>
+        <div class="cta-row">
+          <a
+            class="btn btn-primary"
+            href="https://buy.polar.sh/polar_cl_Crc1A3yaF3Jh65mRxndKJyBa98lnAfoWrtTaZ01gDLK"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Get Pro Monthly ($5/mo)
+          </a>
+          <a
+            class="btn btn-secondary"
+            href="https://buy.polar.sh/polar_cl_mWky5ZhBRHVCVtXualO3DLABSgkqZBJnvMzLA009uKy"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Get Pro Lifetime ($29 once)
+          </a>
+        </div>
+      </section>
+
+      <section id="features" class="grid">
+        <div class="card">
+          <h3>Instant Workspace Switching</h3>
+          <p>Group project tabs into clean local workspaces and restore entire windows in one click.</p>
+        </div>
+        <div class="card">
+          <h3>Crash-Safe Auto Snapshots</h3>
+          <p>Automatic local safety snapshots protect your open sessions before browser restarts or updates.</p>
+        </div>
+        <div class="card">
+          <h3>Zero Cloud, Zero Tracking</h3>
+          <p>Your tabs never leave your browser. No login required, no analytics scripts, and free JSON export.</p>
+        </div>
+      </section>
+
+      <section id="pricing">
+        <h2>Simple, Transparent Pricing</h2>
+        <div class="pricing">
+          <div class="card">
+            <h3>Free</h3>
+            <div class="price-tag">$0 <span>forever</span></div>
+            <ul>
+              <li>Up to 3 local workspaces</li>
+              <li>Instant tab &amp; workspace search</li>
+              <li>Automatic crash-recovery snapshot</li>
+              <li>Manual JSON export &amp; import</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Pro Monthly</h3>
+            <div class="price-tag">$5 <span>/ month</span></div>
+            <ul>
+              <li>Unlimited workspaces &amp; snapshots</li>
+              <li>Auto-suspend idle tabs to save RAM</li>
+              <li>Scheduled encrypted local JSON backups</li>
+              <li>Tags, advanced search &amp; priority updates</li>
+            </ul>
+            <a
+              class="btn btn-primary"
+              href="https://buy.polar.sh/polar_cl_Crc1A3yaF3Jh65mRxndKJyBa98lnAfoWrtTaZ01gDLK"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Subscribe ($5/mo)
+            </a>
+          </div>
+          <div class="card">
+            <h3>Pro Lifetime</h3>
+            <div class="price-tag">$29 <span>one-time</span></div>
+            <ul>
+              <li>All Pro features forever</li>
+              <li>No recurring monthly fees</li>
+              <li>All v1.x updates included</li>
+              <li>14-day no-questions-asked refund</li>
+            </ul>
+            <a
+              class="btn btn-secondary"
+              href="https://buy.polar.sh/polar_cl_mWky5ZhBRHVCVtXualO3DLABSgkqZBJnvMzLA009uKy"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Buy Lifetime ($29)
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" class="faq">
+        <h2>Frequently Asked Questions</h2>
+        <h4>How do I activate Pro after purchasing?</h4>
+        <p>
+          Right after checkout on Polar.sh, you will receive a License Key via email.
+          Open the Vela Tab Vault popup, paste your key, and click Activate.
+        </p>
+        <h4>What is your refund policy?</h4>
+        <p>
+          We offer a 14-day, no-questions-asked refund policy. Email us at
+          <a href="mailto:nhatminh.dpl@gmail.com">nhatminh.dpl@gmail.com</a> with your order email and we will process it within 24 hours.
+        </p>
+        <h4>How do I cancel a monthly subscription?</h4>
+        <p>
+          You can cancel anytime in one click from your Polar.sh customer portal receipt link, or email
+          <a href="mailto:nhatminh.dpl@gmail.com">nhatminh.dpl@gmail.com</a> for immediate assistance.
+        </p>
+      </section>
+
+      <footer>
+        <span>&copy; 2026 Vela Micro-Studio</span>
+        <span>
+          Support: <a href="mailto:nhatminh.dpl@gmail.com">nhatminh.dpl@gmail.com</a>
+          &middot;
+          <a href="./privacy.html">Privacy Policy</a>
+        </span>
+      </footer>
+    </div>
+  </body>
+</html>
