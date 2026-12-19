@@ -62,6 +62,8 @@
         <ul>
           <li><strong><code>tabs</code></strong>: Used strictly on your device to read, save, search, suspend, and restore your browser tabs within your local workspaces. Tab data is never sent to any external server.</li>
           <li><strong><code>storage</code></strong>: Used to persist your workspaces, crash-recovery snapshots, settings, and Pro license validation cache locally in <code>chrome.storage.local</code>.</li>
+          <li><strong><code>alarms</code></strong>: Used strictly on your device to schedule periodic local crash-recovery snapshots and (for Pro users who opt in) idle-tab auto-suspend sweeps.</li>
+          <li><strong><code>host_permissions</code> (<code>https://api.polar.sh/*</code>)</strong>: Used solely to verify an optional Pro License Key with Polar.sh when activated by the user. Never accessed for Free users; zero tab or browsing data is ever transmitted.</li>
         </ul>
 
         <h2>3. Optional Pro License Verification</h2>
